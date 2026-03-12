@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matangaji Tour & Travel | Trusted Travel Partner in Cirebon</title>
+    <meta name="description" content="Matangaji Tour & Travel - Professional travel services in Cirebon. Travel antar kota, sewa mobil, paket wisata, and airport transfer with 24-hour service.">
+    <meta name="keywords" content="travel cirebon, tour and travel, sewa mobil cirebon, travel antar kota, airport transfer, paket wisata">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a',      // Slate 900
+                            blue: '#1e40af',      // Blue 800
+                            primary: '#2563eb',   // Blue 600
+                            accent: '#f59e0b',    // Amber 500 (Gold)
+                            orange: '#ea580c',    // Orange 600
+                            light: '#f8fafc',     // Slate 50
+                            surface: '#ffffff',   // White
+                        }
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e40af;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ea580c;
+        }
+
+        /* Navigation Glass Effect */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Hero Gradient Overlay */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 64, 175, 0.85) 50%, rgba(15, 23, 42, 0.9) 100%);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card Hover Effects */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: white;
+            color: #1e40af;
+            border-color: white;
+        }
+
+        /* Image Hover Zoom */
+        .img-zoom {
+            overflow: hidden;
+        }
+        .img-zoom img {
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .img-zoom:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #1e40af, #ea580c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Route Card Gradient */
+        .route-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+        }
+        .route-card:hover {
+            border-color: #f59e0b;
+        }
+
+        /* Decorative Elements */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-slate-50">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-5 bg-transparent text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-brand-accent rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                    <i class="fa-solid fa-paper-plane text-white text-lg"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-tight">MATANGAJI</span>
+                    <span class="text-xs text-brand-accent font-medium tracking-wider">TOUR & TRAVEL</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-8 font-medium text-sm">
+                <a href="#home" class="hover:text-brand-accent transition">Home</a>
+                <a href="#about" class="hover:text-brand-accent transition">About</a>
+                <a href="#services" class="hover:text-brand-accent transition">Services</a>
+                <a href="#routes" class="hover:text-brand-accent transition">Routes</a>
+                <a href="#fleet" class="hover:text-brand-accent transition">Fleet</a>
+                <a href="#gallery" class="hover:text-brand-accent transition">Gallery</a>
+                <a href="#contact" class="px-6 py-2.5 bg-brand-accent text-white font-semibold rounded-lg hover:bg-brand-orange transition shadow-lg">
+                    Book Now
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-btn" class="lg:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-white text-slate-800 shadow-2xl border-t border-slate-100">
+            <div class="container mx-auto px-6 py-6 flex flex-col gap-4">
+                <a href="#home" class="py-2 hover:text-brand-primary transition">Home</a>
+                <a href="#about" class="py-2 hover:text-brand-primary transition">About</a>
+                <a href="#services" class="py-2 hover:text-brand-primary transition">Services</a>
+                <a href="#routes" class="py-2 hover:text-brand-primary transition">Routes</a>
+                <a href="#fleet" class="py-2 hover:text-brand-primary transition">Fleet</a>
+                <a href="#gallery" class="py-2 hover:text-brand-primary transition">Gallery</a>
+                <a href="#contact" class="py-3 px-6 bg-brand-accent text-white rounded-lg text-center font-semibold">Book Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
+                 alt="Travel Journey" 
+                 class="w-full h-full object-cover">
+            <div class="hero-gradient absolute inset-0"></div>
+        </div>
+
+        <!-- Decorative Blobs -->
+        <div class="blob w-96 h-96 bg-brand-primary top-0 left-0 -translate-x-1/2 -translate-y-1/2 animate-float"></div>
+        <div class="blob w-80 h-80 bg-brand-accent bottom-0 right-0 translate-x-1/3 translate-y-1/3 animate-float" style="animation-delay: 2s;"></div>
+
+        <!-- Content -->
+        <div class="container mx-auto px-6 relative z-10 text-center pt-24">
+            <div class="inline-flex items-center gap-2 px-5 py-2 mb-8 bg-white/10 backdrop-blur-sm rounded-full text-white/90 text-sm font-medium border border-white/20 animate-fade-up">
+                <i class="fa-solid fa-star text-brand-accent"></i>
+                <span>5.0 Rating • Trusted by Customers • 24/7 Service</span>
+            </div>
+            
+            <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-fade-up" style="animation-delay: 0.1s;">
+                Your Trusted Travel <br>
+                <span class="text-brand-accent">Partner in Cirebon</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-up" style="animation-delay: 0.2s;">
+                Comfortable travel services with professional drivers and reliable transportation available 24 hours for your journey.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-up" style="animation-delay: 0.3s;">
+                <a href="https://wa.me/6281394511297?text=Halo%20Matangaji%20Tour%20%26%20Travel,%20saya%20ingin%20booking%20travel." 
+                   target="_blank" 
+                   class="btn-primary px-8 py-4 text-white font-semibold rounded-xl flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    Book via WhatsApp
+                </a>
+                <a href="#services" class="btn-outline px-8 py-4 text-white font-semibold rounded-xl flex items-center justify-center gap-3 text-lg">
+                    <i class="fa-solid fa-compass"></i>
+                    View Services
+                </a>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto animate-fade-up" style="animation-delay: 0.4s;">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-brand-accent">5.0</div>
+                    <div class="text-white/70 text-sm">Rating</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-white">24/7</div>
+                    <div class="text-white/70 text-sm">Service</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-white">10+</div>
+                    <div class="text-white/70 text-sm">Vehicles</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                    <div class="text-3xl font-bold text-brand-accent">100%</div>
+                    <div class="text-white/70 text-sm">Safe</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-white/50 hover:text-white transition">
+                <i class="fa-solid fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary/5 rounded-full -mr-32 -mt-32"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-brand-accent/5 rounded-full -ml-48 -mb-48"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-br from-brand-primary to-brand-accent rounded-3xl opacity-20 blur-2xl"></div>
+                        <img src="assets/armada.jpg" 
+                             alt="Professional Service" 
+                             class="relative rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                        
+                        <!-- Badge -->
+                        <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 bg-brand-accent/10 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-brand-accent text-2xl"></i>
+                                </div>
+                                <div>
+                                    <div class="text-2xl font-bold text-slate-800">Trusted</div>
+                                    <div class="text-slate-500 text-sm">Since 2020</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                        <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">About Us</span>
+                    </div>
+                    
+                    <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-6 leading-tight">
+                        Professional Travel Services <br>
+                        <span class="text-gradient">You Can Rely On</span>
+                    </h2>
+                    
+                    <p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                        Matangaji Tour & Travel merupakan penyedia layanan travel terpercaya di Cirebon yang melayani berbagai kebutuhan perjalanan seperti travel antar kota, wisata keluarga, dan layanan transportasi profesional dengan pelayanan terbaik.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-brand-primary/5 transition">
+                            <div class="w-12 h-12 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary">
+                                <i class="fa-solid fa-user-check text-xl"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700">Driver Berpengalaman</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-brand-accent/5 transition">
+                            <div class="w-12 h-12 bg-brand-accent/10 rounded-xl flex items-center justify-center text-brand-accent">
+                                <i class="fa-solid fa-car text-xl"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700">Armada Nyaman</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-green-50 transition">
+                            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+                                <i class="fa-solid fa-tag text-xl"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700">Harga Terjangkau</span>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 hover:bg-purple-50 transition">
+                            <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600">
+                                <i class="fa-solid fa-clock text-xl"></i>
+                            </div>
+                            <span class="font-semibold text-slate-700">Layanan 24 Jam</span>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-slate-800 text-white font-semibold rounded-xl hover:bg-slate-700 transition">
+                        Contact Us <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                    <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Our Services</span>
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                </div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-4">Complete Travel Solutions</h2>
+                <p class="text-slate-600 text-lg">From city-to-city travel to special events, we have you covered with professional service.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group">
+                    <div class="w-16 h-16 bg-brand-primary/10 rounded-2xl flex items-center justify-center text-brand-primary text-3xl mb-6 group-hover:bg-brand-primary group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">Travel Antar Kota</h3>
+                    <p class="text-slate-600 mb-4">Reliable intercity travel services connecting Cirebon to major destinations across Java.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20travel%20antar%20kota." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-brand-accent/10 rounded-2xl flex items-center justify-center text-brand-accent text-3xl mb-6 group-hover:bg-brand-accent group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-car"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">Sewa Mobil</h3>
+                    <p class="text-slate-600 mb-4">Flexible car rental options with or without driver for your personal or business needs.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20sewa%20mobil." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center text-purple-600 text-3xl mb-6 group-hover:bg-purple-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-suitcase-rolling"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">Paket Wisata</h3>
+                    <p class="text-slate-600 mb-4">Curated tour packages for families and groups to explore the best destinations.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20paket%20wisata." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group">
+                    <div class="w-16 h-16 bg-cyan-100 rounded-2xl flex items-center justify-center text-cyan-600 text-3xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">City Tour Cirebon</h3>
+                    <p class="text-slate-600 mb-4">Discover Cirebon's rich culture, historical sites, and culinary delights.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20city%20tour%20cirebon." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 text-3xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">Airport Transfer</h3>
+                    <p class="text-slate-600 mb-4">On-time airport pickup and drop-off service to all major airports.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20airport%20transfer." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg card-hover reveal group" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-rose-100 rounded-2xl flex items-center justify-center text-rose-600 text-3xl mb-6 group-hover:bg-rose-600 group-hover:text-white transition duration-300">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-800 mb-3">Transport Event / Wedding</h3>
+                    <p class="text-slate-600 mb-4">Elegant transportation solutions for your special occasions and celebrations.</p>
+                    <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20booking%20mobil%20wedding." target="_blank" class="text-brand-primary font-semibold hover:text-brand-accent transition flex items-center gap-2">
+                        Book Now <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Routes Section -->
+    <section id="routes" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                    <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Popular Routes</span>
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                </div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-4">Travel Routes</h2>
+                <p class="text-slate-600 text-lg">Regular service to major destinations with competitive rates and comfortable rides.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <!-- Route 1 -->
+                <div class="route-card p-6 rounded-2xl card-hover reveal flex items-center gap-4">
+                    <div class="w-16 h-16 bg-brand-primary/10 rounded-xl flex items-center justify-center text-brand-primary text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-lg font-bold text-slate-800">Cirebon – Jakarta</h3>
+                        <p class="text-slate-500 text-sm mb-2">Est. 3.5 - 4 hours • Daily Service</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-accent font-bold">Contact for Price</span>
+                            <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20travel%20Cirebon-Jakarta." target="_blank" class="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded-lg hover:bg-brand-blue transition">Book</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route 2 -->
+                <div class="route-card p-6 rounded-2xl card-hover reveal flex items-center gap-4" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-brand-accent/10 rounded-xl flex items-center justify-center text-brand-accent text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-lg font-bold text-slate-800">Cirebon – Bandung</h3>
+                        <p class="text-slate-500 text-sm mb-2">Est. 2.5 - 3 hours • Daily Service</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-accent font-bold">Contact for Price</span>
+                            <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20travel%20Cirebon-Bandung." target="_blank" class="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded-lg hover:bg-brand-blue transition">Book</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route 3 -->
+                <div class="route-card p-6 rounded-2xl card-hover reveal flex items-center gap-4">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-lg font-bold text-slate-800">Cirebon – Kuningan</h3>
+                        <p class="text-slate-500 text-sm mb-2">Est. 1.5 - 2 hours • Daily Service</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-accent font-bold">Contact for Price</span>
+                            <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20travel%20Cirebon-Kuningan." target="_blank" class="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded-lg hover:bg-brand-blue transition">Book</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route 4 -->
+                <div class="route-card p-6 rounded-2xl card-hover reveal flex items-center gap-4" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 text-2xl flex-shrink-0">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-lg font-bold text-slate-800">Cirebon – Semarang</h3>
+                        <p class="text-slate-500 text-sm mb-2">Est. 4 - 5 hours • Daily Service</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brand-accent font-bold">Contact for Price</span>
+                            <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20travel%20Cirebon-Semarang." target="_blank" class="px-4 py-2 bg-brand-primary text-white text-sm font-medium rounded-lg hover:bg-brand-blue transition">Book</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                    <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Our Fleet</span>
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                </div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-4">Premium Vehicle Fleet</h2>
+                <p class="text-slate-600 text-lg">Well-maintained vehicles with modern amenities for your comfort and safety.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Avanza -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover reveal">
+                    <div class="h-52 img-zoom relative">
+                        <img src="assets/avanza.jpg" alt="Toyota Avanza" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-brand-accent text-white text-xs font-bold rounded-full">Popular</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-lg font-bold text-slate-800 mb-2">Toyota Avanza</h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-users text-brand-primary"></i> 7 Seats</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-suitcase text-brand-primary"></i> 3 Bags</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Full AC</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Audio System</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Spacious Legroom</li>
+                        </ul>
+                        <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20booking%20Toyota%20Avanza." target="_blank" class="block w-full py-3 bg-brand-primary text-white text-center font-semibold rounded-lg hover:bg-brand-blue transition">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Innova -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover reveal" style="transition-delay: 100ms;">
+                    <div class="h-52 img-zoom relative">
+                        <img src="assets/inova.jpg" alt="Toyota Innova" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 px-3 py-1 bg-brand-blue text-white text-xs font-bold rounded-full">Premium</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-lg font-bold text-slate-800 mb-2">Toyota Innova</h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-users text-brand-primary"></i> 8 Seats</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-suitcase text-brand-primary"></i> 4 Bags</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Premium Interior</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Rear AC Vents</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Large Baggage</li>
+                        </ul>
+                        <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20booking%20Toyota%20Innova." target="_blank" class="block w-full py-3 bg-brand-primary text-white text-center font-semibold rounded-lg hover:bg-brand-blue transition">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Hiace -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover reveal" style="transition-delay: 200ms;">
+                    <div class="h-52 img-zoom">
+                        <img src="assets/hiace.jpg" alt="Toyota Hiace" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-lg font-bold text-slate-800 mb-2">Toyota Hiace</h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-users text-brand-primary"></i> 14 Seats</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-suitcase text-brand-primary"></i> 8 Bags</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Spacious Cabin</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Reclining Seats</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Coolbox Available</li>
+                        </ul>
+                        <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20booking%20Toyota%20Hiace." target="_blank" class="block w-full py-3 bg-brand-primary text-white text-center font-semibold rounded-lg hover:bg-brand-blue transition">Book Now</a>
+                    </div>
+                </div>
+
+                <!-- Elf -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover reveal" style="transition-delay: 300ms;">
+                    <div class="h-52 img-zoom">
+                        <img src="assets/elf.jpg" alt="Isuzu Elf" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display text-lg font-bold text-slate-800 mb-2">Isuzu Elf</h3>
+                        <div class="flex items-center gap-4 text-sm text-slate-500 mb-4">
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-users text-brand-primary"></i> 19 Seats</span>
+                            <span class="flex items-center gap-1"><i class="fa-solid fa-suitcase text-brand-primary"></i> 10 Bags</span>
+                        </div>
+                        <ul class="text-sm text-slate-600 space-y-2 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> High Capacity</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> AC Central</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500 text-xs"></i> Audio & TV</li>
+                        </ul>
+                        <a href="https://wa.me/6281394511297?text=Halo,%20saya%20ingin%20booking%20Isuzu%20Elf." target="_blank" class="block w-full py-3 bg-brand-primary text-white text-center font-semibold rounded-lg hover:bg-brand-blue transition">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-brand-light via-white to-orange-50 opacity-50"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                        <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Testimonials</span>
+                    </div>
+                    <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-8">Customer Reviews</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
+                            <div class="flex items-center gap-1 text-yellow-400 mb-3">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-4">"Pelayanan cepat dan driver sangat ramah. Mobil bersih dan nyaman untuk perjalanan jauh. Recommended!"</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-brand-primary rounded-full flex items-center justify-center text-white font-bold text-lg">B</div>
+                                <div>
+                                    <div class="font-semibold text-slate-800">Budi Santoso</div>
+                                    <div class="text-slate-500 text-sm">Jakarta</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
+                            <div class="flex items-center gap-1 text-yellow-400 mb-3">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 mb-4">"Perjalanan nyaman dan mobil bersih. Harga terjangkau dengan pelayanan profesional. Pasti pakai lagi!"</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-brand-accent rounded-full flex items-center justify-center text-white font-bold text-lg">A</div>
+                                <div>
+                                    <div class="font-semibold text-slate-800">Ani Wulandari</div>
+                                    <div class="text-slate-500 text-sm">Bandung</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:w-1/2 reveal">
+                    <div class="bg-brand-navy text-white p-10 rounded-3xl shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full -mr-32 -mt-32"></div>
+                        <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-accent/20 rounded-full -ml-24 -mb-24"></div>
+                        
+                        <div class="relative z-10 text-center">
+                            <div class="text-7xl font-bold text-brand-accent mb-2">5.0</div>
+                            <div class="flex justify-center gap-1 text-yellow-400 text-2xl mb-4">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="text-2xl font-semibold mb-2">Excellent Rating</div>
+                            <div class="text-white/70 mb-8">Based on 2 verified reviews</div>
+                            
+                            <div class="grid grid-cols-3 gap-4 text-center">
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-2xl font-bold text-brand-accent">100%</div>
+                                    <div class="text-xs text-white/70">Satisfaction</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-2xl font-bold text-brand-accent">24/7</div>
+                                    <div class="text-xs text-white/70">Support</div>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-3">
+                                    <div class="text-2xl font-bold text-brand-accent">4+</div>
+                                    <div class="text-xs text-white/70">Vehicles</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                    <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Gallery</span>
+                    <span class="w-12 h-1 bg-brand-accent rounded-full"></span>
+                </div>
+                <h2 class="font-display text-3xl md:text-5xl font-bold text-slate-800 mb-4">Journey Moments</h2>
+                <p class="text-slate-600 text-lg">Glimpses of our fleet, happy customers, and beautiful destinations.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal">
+                    <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Travel" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 50ms;">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Road Trip" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Car" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 150ms;">
+                    <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Interior" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Car" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 50ms;">
+                    <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Detail" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Fleet" class="w-full h-full object-cover">
+                </div>
+                <div class="img-zoom rounded-xl overflow-hidden h-48 reveal" style="transition-delay: 150ms;">
+                    <img src="assets/showroom.jpg" alt="Showroom" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white rounded-3xl shadow-2xl overflow-hidden reveal">
+                
+                <!-- Contact Info -->
+                <div class="p-10 lg:p-14 bg-brand-navy text-white relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-brand-primary/20 rounded-full -mr-32 -mt-32"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 bg-brand-accent/20 rounded-full -ml-24 -mb-24"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="w-8 h-1 bg-brand-accent rounded-full"></span>
+                            <span class="text-brand-accent font-semibold uppercase tracking-wider text-sm">Contact Us</span>
+                        </div>
+                        <h2 class="font-display text-3xl font-bold mb-6">Get In Touch</h2>
+                        <p class="text-white/80 mb-10">Ready to serve your travel needs 24 hours a day.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot text-brand-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold mb-1">Address</h5>
+                                    <p class="text-white/70 text-sm leading-relaxed">Sijambu, Matangaji<br>Kecamatan Sumber<br>Kabupaten Cirebon<br>Jawa Barat 45611</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-brand-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold mb-1">WhatsApp</h5>
+                                    <p class="text-white/90 text-xl">0813-9451-1297</p>
+                                    <a href="https://wa.me/6281394511297" target="_blank" class="text-brand-accent text-sm hover:underline">Chat Now →</a>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-14 h-14 bg-white/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-clock text-brand-accent text-xl"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold mb-1">Operational Hours</h5>
+                                    <p class="text-white/70">Open 24 Hours</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="h-full min-h-[400px] relative bg-slate-200">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3962.035042145421!2d108.5572383142666!3d-6.715682995135938!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6ee26b6fffffff%3A0x5e5e5e5e5e5e5e5e!2sSijambu%2C%20Matangaji%2C%20Kec.%20Sumber%2C%20Kabupaten%20Cirebon%2C%20Jawa%20Barat!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        class="absolute inset-0"
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-brand-navy relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-brand-primary/20 rounded-full filter blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-brand-accent/20 rounded-full filter blur-3xl translate-x-1/2 translate-y-1/2"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10 reveal">
+            <h2 class="font-display text-3xl md:text-5xl font-bold text-white mb-6">Ready to Start Your Journey?</h2>
+            <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto">
+                Contact us now for the best travel experience in Cirebon. Professional service, comfortable vehicles, and affordable prices await you.
+            </p>
+            <a href="https://wa.me/6281394511297?text=Halo%20Matangaji%20Tour%20%26%20Travel,%20saya%20ingin%20booking." target="_blank" 
+               class="inline-flex items-center gap-3 px-10 py-5 bg-brand-accent text-white font-bold rounded-xl hover:bg-brand-orange transition shadow-2xl transform hover:scale-105">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                Contact via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-brand-accent rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-paper-plane text-white"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-display font-bold text-lg">MATANGAJI</span>
+                            <span class="text-xs text-brand-accent">TOUR & TRAVEL</span>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Your trusted travel partner in Cirebon. Professional service for all your transportation needs.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-brand-accent">Quick Links</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About Us</a></li>
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#routes" class="hover:text-white transition">Routes</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-brand-accent">Services</h4>
+                    <ul class="space-y-2 text-slate-400">
+                        <li><a href="#" class="hover:text-white transition">Travel Antar Kota</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sewa Mobil</a></li>
+                        <li><a href="#" class="hover:text-white transition">Airport Transfer</a></li>
+                        <li><a href="#" class="hover:text-white transition">Paket Wisata</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-lg mb-4 text-brand-accent">Contact</h4>
+                    <ul class="space-y-3 text-slate-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-primary"></i> 0813-9451-1297</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-primary"></i> info@matangajitravel.com</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-brand-primary"></i> 24 Hours</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-500 text-sm">&copy; 2024 Matangaji Tour & Travel. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-primary transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-green-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281394511297?text=Halo%20Matangaji%20Tour%20%26%20Travel,%20saya%20ingin%20booking." target="_blank" 
+       class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition duration-300 animate-float group">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="absolute right-16 bg-white text-slate-800 px-3 py-1 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition whitespace-nowrap pointer-events-none">
+            Chat Us
+        </span>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-glass', 'text-slate-800', 'py-3');
+                navbar.classList.remove('bg-transparent', 'text-white', 'py-5');
+            } else {
+                navbar.classList.remove('nav-glass', 'text-slate-800', 'py-3');
+                navbar.classList.add('bg-transparent', 'text-white', 'py-5');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+    </script>
+</body>
+</html>
